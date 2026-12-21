@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Vico's FM · MP3, AAC and error checks",
+    "min_format": 129,
+    "max_format": 129
+  }
+}

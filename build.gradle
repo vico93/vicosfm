@@ -1,0 +1,83 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"vicosfm" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+fabricApi {
+	configureDataGeneration {
+		client = true
+		modId = "vicosfm"
+	}
+
+	// Opt-in client check: disposable integrated world, no server EULA or live audio required.
+	configureTests {
+		createSourceSet = true
+		modId = 'vicosfm_test'
+		enableGameTests = false
+	}
+}
+
+tasks.named('processGametestResources') {
+	from('docs/brief-02-test-pack') { into 'test-pack' }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// HTTP + Java FLAC/MP3/AAC only. Keep the same allowlist in dev and the distributed
+	// jar: lavaplayer-natives bundles LGPL mpg123 and Rhino is MPL-licensed.
+	def lavaVersion = '2.2.7'
+	[
+		"dev.arbjerg:lavaplayer:${lavaVersion}",
+		"dev.arbjerg:lava-common:${lavaVersion}",
+		'org.apache.httpcomponents:httpclient:4.5.14',
+		'org.apache.httpcomponents:httpcore:4.4.16',
+		'commons-logging:commons-logging:1.4.0',
+		'fr.delthas:javamp3:1.0.1',
+		'com.tianscar.javasound:jaad:0.9.4'
+	].each { library ->
+		clientImplementation(library) { transitive = false }
+		include(library) { transitive = false }
+	}
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+}

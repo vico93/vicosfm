@@ -1,0 +1,11 @@
+{
+	"block.vicosfm.radio": "Radio",
+	"screen.vicosfm.radio.title": "Vico's FM",
+	"screen.vicosfm.radio.power": "Power",
+	"screen.vicosfm.radio.frequency": "%1$s.%2$s MHz",
+	"screen.vicosfm.radio.no_station": "No station",
+	"screen.vicosfm.radio.hint": "Scroll to tune",
+	"screen.vicosfm.radio.buffering": "Buffering…",
+	"screen.vicosfm.radio.retry": "Stream failed. Toggle power to retry.",
+	"screen.vicosfm.radio.error": "Radio: %s unavailable. Toggle power to retry."
+}

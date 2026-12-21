@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "vicosfm",
+	"version": "${version}",
+	"name": "Vico's FM",
+	"description": "Tune an FM dial to play internet radio from a block in your world.",
+	"authors": [
+		"Vico"
+	],
+	"license": "MIT",
+	"icon": "assets/vicosfm/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.vico93.vicosfm.VicoSFM"
+		],
+		"client": [
+			"io.github.vico93.vicosfm.client.VicoSFMClient"
+		],
+		"fabric-datagen": [
+			"io.github.vico93.vicosfm.client.VicoSFMDataGenerator"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": ">=0.170.0"
+	}
+}

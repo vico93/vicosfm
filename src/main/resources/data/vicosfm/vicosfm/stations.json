@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "stations": [
+    { "name": "Radio Paradise · Mellow Mix", "frequency": 90.0, "url": "https://stream.radioparadise.com/mellow-flac" },
+    { "name": "Radio Paradise · Main Mix", "frequency": 98.0, "url": "https://stream.radioparadise.com/flac" },
+    { "name": "Radio Paradise · Rock Mix", "frequency": 106.0, "url": "https://stream.radioparadise.com/rock-flac" }
+  ]
+}

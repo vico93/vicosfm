@@ -1,0 +1,6 @@
+{
+  "stations": [
+    { "name": "Express · MP3", "frequency": 92.0, "url": "https://cast4.audiostream.com.br:2648/mp3" },
+    { "name": "Arauto FM · AAC+", "frequency": 95.7, "url": "http://stm10.virtualcast.com.br:8282/arautoveracruz" }
+  ]
+}

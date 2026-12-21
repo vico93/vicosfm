@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "stations": [
+    { "name": "Radio Paradise · MP3", "frequency": 94.0, "url": "https://stream.radioparadise.com/mp3-192" },
+    { "name": "Radio Paradise · AAC", "frequency": 102.0, "url": "https://stream.radioparadise.com/aac-320" },
+    { "name": "Broken stream", "frequency": 108.0, "url": "https://stream.radioparadise.com/vicosfm-missing-stream" }
+  ]
+}

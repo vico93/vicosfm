@@ -1,0 +1,83 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            2,
+            8,
+            6
+          ],
+          "texture": "#tex",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            4,
+            10,
+            8,
+            14
+          ],
+          "texture": "#tex",
+          "rotation": 180
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            4,
+            10
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            8,
+            6,
+            12,
+            10
+          ],
+          "texture": "#tex"
+        },
+        "north": {
+          "uv": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            12,
+            6,
+            16,
+            10
+          ],
+          "texture": "#tex"
+        }
+      }
+    }
+  ],
+  "textures": {
+    "tex": "vicosfm:block/radio",
+    "particle": "#tex"
+  },
+  "texture_size": [
+    64,
+    64
+  ]
+}

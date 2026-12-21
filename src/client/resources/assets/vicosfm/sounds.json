@@ -1,0 +1,7 @@
+{
+	"radio": {
+		"sounds": [
+			{ "name": "fabric-sound-api-v1:empty", "stream": true, "attenuation_distance": 16 }
+		]
+	}
+}

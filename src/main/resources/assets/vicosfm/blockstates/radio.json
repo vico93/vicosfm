@@ -1,0 +1,8 @@
+{
+	"variants": {
+		"facing=north": { "model": "vicosfm:block/radio" },
+		"facing=east":  { "model": "vicosfm:block/radio", "y": 90 },
+		"facing=south": { "model": "vicosfm:block/radio", "y": 180 },
+		"facing=west":  { "model": "vicosfm:block/radio", "y": 270 }
+	}
+}
