@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "stations": [
+    { "name": "Radio Paradise · MP3", "frequency": 79.1, "url": "https://stream.radioparadise.com/mp3-192" }
+  ]
+}

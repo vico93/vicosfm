@@ -16,10 +16,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.MapColor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -30,8 +29,8 @@ public class VicoSFM implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 	private static final Identifier RADIO_ID = id("radio");
 	public static final RadioBlock RADIO = Registry.register(BuiltInRegistries.BLOCK, RADIO_ID,
-			new RadioBlock(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, RADIO_ID))
-					.mapColor(MapColor.COLOR_BLACK).sound(BlockSoundSets.METAL).strength(2.0F, 6.0F)));
+			new RadioBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUKEBOX)
+					.setId(ResourceKey.create(Registries.BLOCK, RADIO_ID))));
 	public static final BlockEntityType<RadioBlockEntity> RADIO_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			RADIO_ID, new BlockEntityType<>(RadioBlockEntity::new, Set.of(RADIO)));
 	public static final SoundEvent RADIO_SOUND = Registry.register(BuiltInRegistries.SOUND_EVENT, RADIO_ID,
@@ -47,7 +46,8 @@ public class VicoSFM implements ModInitializer {
 
 		PayloadTypeRegistry.serverboundPlay().register(TuneRadioPayload.TYPE, TuneRadioPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(TuneRadioPayload.TYPE, TuneRadioPayload::handle);
-		PayloadTypeRegistry.clientboundPlay().register(StationCatalogPayload.TYPE, StationCatalogPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().registerLarge(StationCatalogPayload.TYPE, StationCatalogPayload.CODEC,
+				StationCatalogPayload.MAX_BYTES);
 		PayloadTypeRegistry.serverboundPlay().register(IcyReportPayload.TYPE, IcyReportPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(IcyReportPayload.TYPE, IcyReportPayload::handle);
 		PayloadTypeRegistry.clientboundPlay().register(IcyNowPlayingPayload.TYPE, IcyNowPlayingPayload.CODEC);

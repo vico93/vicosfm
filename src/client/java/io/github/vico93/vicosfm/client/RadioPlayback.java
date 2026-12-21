@@ -7,14 +7,20 @@ import io.github.vico93.vicosfm.VicoSFM;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.sounds.SoundEngine;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.animal.parrot.Parrot;
+import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
 /** Client tick state for one placed radio, independent of the dial's lifetime. */
 final class RadioPlayback {
+	private static final double PARROT_RANGE = 3.46; // Parrot.aiStep checks distance to the jukebox center.
 	private final RadioBlockEntity radio;
+	private final AABB parrotBounds;
 	private @Nullable Station station;
 	private @Nullable RadioSound sound;
 	private int settleTicks;
@@ -26,6 +32,7 @@ final class RadioPlayback {
 
 	RadioPlayback(RadioBlockEntity radio) {
 		this.radio = radio;
+		parrotBounds = new AABB(radio.getBlockPos()).inflate(3.0);
 	}
 
 	void tick(Minecraft client) {
@@ -81,6 +88,7 @@ final class RadioPlayback {
 			started = true;
 			VicoSFM.LOGGER.info("Streaming {} at {}", station.name(), radio.getBlockPos());
 		}
+		updateNearbyParrots(client);
 		// Keep networking on the client tick; a cancelled worker cannot send a stale report.
 		String title = sound.stream.title();
 		if (reportCooldown == 0 && !title.equals(lastTitle) && ClientPlayNetworking.canSend(IcyReportPayload.TYPE)) {
@@ -90,6 +98,18 @@ final class RadioPlayback {
 				ClientPlayNetworking.send(new IcyReportPayload(radio.getBlockPos(), station.frequency(), clean));
 				// Coalesce rapid changes to the latest title instead of losing it during cooldown.
 				reportCooldown = IcyReportPayload.INTERVAL_TICKS + 2;
+			}
+		}
+	}
+
+	private void updateNearbyParrots(Minecraft client) {
+		if (client.level == null || client.options.getFinalSoundSourceVolume(SoundSource.RECORDS) <= 0) return;
+		// aiStep clears non-jukebox sources before END_CLIENT_TICK. Renew only positive matches:
+		// a second radio can take over in the same tick, and a real jukebox keeps its source.
+		BlockPos pos = radio.getBlockPos();
+		for (Parrot parrot : client.level.getEntitiesOfClass(Parrot.class, parrotBounds)) {
+			if (!parrot.isPartyParrot() && parrot.isAlive() && pos.closerToCenterThan(parrot.position(), PARROT_RANGE)) {
+				parrot.setRecordPlayingNearby(pos, true);
 			}
 		}
 	}

@@ -21,8 +21,9 @@ final class RadioScreen extends Screen {
 	private static final int WIDTH = 266;
 	private static final int HEIGHT = 154;
 	private static final int SCALE_WIDTH = 220;
+	private static final int LABEL_STEP = 40; // 4 MHz leaves room for three-digit labels on the full band.
 	private static final int AMBER = 0xFFFFC366;
-	private static final String[] LABELS = IntStream.iterate(MIN_FREQUENCY, f -> f <= MAX_FREQUENCY, f -> f + 20)
+	private static final String[] LABELS = IntStream.iterate(MIN_FREQUENCY, f -> f <= MAX_FREQUENCY, f -> f + LABEL_STEP)
 			.mapToObj(f -> Integer.toString(f / 10)).toArray(String[]::new);
 	private static final Component POWER = Component.translatable("screen.vicosfm.radio.power");
 	private static final Component NO_STATION = Component.translatable("screen.vicosfm.radio.no_station");
@@ -154,9 +155,10 @@ final class RadioScreen extends Screen {
 		g.fill(left, y + 15, left + SCALE_WIDTH + 1, y + 16, 0xFFCA8F47);
 		for (int f = MIN_FREQUENCY; f <= MAX_FREQUENCY; f += 5) {
 			int x = left + scaleOffset(f);
-			int length = f % 20 == 0 ? 12 : f % 10 == 0 ? 8 : 4;
+			boolean labeled = (f - MIN_FREQUENCY) % LABEL_STEP == 0;
+			int length = labeled ? 12 : f % 10 == 0 ? 8 : 4;
 			g.fill(x, y + 15 - length, x + 1, y + 15, AMBER);
-			if (f % 20 == 0) g.centeredText(font, LABELS[(f - MIN_FREQUENCY) / 20], x, y + 20, AMBER);
+			if (labeled) g.centeredText(font, LABELS[(f - MIN_FREQUENCY) / LABEL_STEP], x, y + 20, AMBER);
 		}
 		for (Station station : catalog) {
 			int x = left + scaleOffset(station.frequency());

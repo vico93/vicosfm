@@ -5,6 +5,10 @@ Functional Blocks, right-click it, switch it on and scroll the FM dial. Audio
 plays at the block and uses the Jukebox/Note Blocks volume slider. Close the
 dial to keep listening. Turn the radio off to stop music and static.
 
+An axe mines the wooden radio faster than an empty hand. Parrots within
+3.46 blocks of its center dance while you hear a station. Static and muted
+audio don't trigger dancing. One playing radio in range is enough.
+
 The default Radio Paradise stations are **90.0** (Mellow), **98.0** (Main)
 and **106.0** (Rock). Each listener connects directly to the station. Live
 Ogg FLAC uses more bandwidth than MP3 or AAC. Pausing a private world closes
@@ -34,8 +38,10 @@ The server reads all namespaces in pack order. With `replace` omitted or
 `false`, entries append. `true` clears all earlier entries, including the
 [built-in stations](src/main/resources/data/vicosfm/vicosfm/stations.json).
 The last valid entry at each frequency wins; the log identifies duplicates
-and invalid entries. Use 88.0–108.0 MHz in 0.1 MHz steps, a nonblank name
+and invalid entries. Use 76.0–108.0 MHz in 0.1 MHz steps, a nonblank name
 (up to 128 characters) and a direct HTTP(S) stream URL (up to 1,024 characters).
+The [extended-band test pack](docs/brief-03-test-pack) adds Radio Paradise
+MP3 at **79.1 MHz** for testing. The three built-in stations stay in place.
 
 The dial updates on join and after a successful server datapack reload. In
 singleplayer you can also save, quit and reopen the world to pick up edits.
@@ -53,9 +59,12 @@ and on errors. Retune or switch off and back on to retry.
 
 Use JDK 25 and the included Gradle wrapper. On Windows, run `./gradlew.bat build`
 to build locally or `./gradlew.bat runClient` to playtest. The optional
-`runClientGameTest` Gradle task checks server reloads with an open dial and
-saves before/after screenshots under `build/run/clientGameTest/screenshots`.
-See [Brief 02](docs/brief-02-datapack-decoders-static.md) for the test plan
-and [the extra pack](docs/brief-02-extra-pack) for Express and Arauto FM.
+`runClientGameTest` Gradle task checks the block material, server reloads
+with an open dial, both dial limits and the 79.1 MHz lock. It saves screenshots
+under `build/run/clientGameTest/screenshots` and keeps the radio off.
+See [Brief 03](docs/brief-03-dial76-wood-parrots.md) for the wooden radio and
+parrot playtest, [Brief 02](docs/brief-02-datapack-decoders-static.md) for
+streaming checks and [the extra pack](docs/brief-02-extra-pack) for Express
+and Arauto FM.
 
 [MIT](LICENSE) · Vinícius Pontin

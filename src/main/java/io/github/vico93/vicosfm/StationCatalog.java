@@ -86,7 +86,7 @@ final class StationCatalog {
 		try {
 			frequency = mhz.getAsBigDecimal().scaleByPowerOfTen(1).intValueExact();
 		} catch (ArithmeticException error) {
-			throw new IllegalArgumentException("frequency must be in 0.1 MHz steps from 88.0 to 108.0");
+			throw new IllegalArgumentException("frequency must be in 0.1 MHz steps");
 		}
 		Station station = new Station(frequency, text(entry, "name"), text(entry, "url"));
 		String problem = station.validationError();

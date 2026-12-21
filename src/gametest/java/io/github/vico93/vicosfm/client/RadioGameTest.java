@@ -6,8 +6,15 @@ import io.github.vico93.vicosfm.VicoSFM;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -38,12 +45,12 @@ public final class RadioGameTest implements FabricClientGameTest {
 			server.runOnServer(s -> s.overworld().setBlockAndUpdate(pos, VicoSFM.RADIO.defaultBlockState()));
 			context.waitFor(client -> client.level.getBlockEntity(pos) instanceof RadioBlockEntity);
 			context.runOnClient(client -> {
+				checkMaterial(client.level, pos);
 				var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false);
 				client.level.getBlockState(pos).useWithoutItem(client.level, client.player, hit);
-				var screen = (RadioScreen) client.gui.screen();
-				for (int i = 0; i < 33; i++) screen.mouseScrolled(0, 0, 0, 1);
+				scroll((RadioScreen) client.gui.screen(), 73); // 76.0 → 97.9, captured by 98.0.
 			});
-			var dial = context.computeOnClient(client -> client.gui.screen());
+			var dial = context.computeOnClient(client -> (RadioScreen) client.gui.screen());
 			String stations = resource("data/aircheck/vicosfm/stations.json");
 			reload(server, stations);
 			context.waitFor(client -> ClientStations.all().size() == 6 && ClientStations.at(940) != null
@@ -59,10 +66,52 @@ public final class RadioGameTest implements FabricClientGameTest {
 				if (client.gui.screen() != dial || radio.frequency() != 980 || radio.powered()) {
 					throw new AssertionError("Reload changed dial state");
 				}
-				dial.onClose();
 			});
+
+			reload(server, resource("data/efm/vicosfm/stations.json"));
+			context.waitFor(client -> ClientStations.all().size() == 4 && ClientStations.at(791) != null);
+			context.runOnClient(client -> {
+				var radio = (RadioBlockEntity) client.level.getBlockEntity(pos);
+				scroll(dial, 40);
+				if (radio.frequency() != 1080) throw new AssertionError("Upper dial limit");
+				scroll(dial, -110);
+				if (radio.frequency() != 760) throw new AssertionError("Lower dial limit");
+				scroll(dial, 10);
+				if (radio.frequency() != 791 || radio.powered()) throw new AssertionError("Expected 79.1 MHz lock");
+			});
+			context.waitTicks(15);
+			context.takeScreenshot("extended");
+			context.runOnClient(client -> dial.onClose());
 		}
 		context.waitFor(client -> ClientStations.all().isEmpty());
+	}
+
+	private static void scroll(RadioScreen dial, int steps) {
+		for (int i = 0; i < Math.abs(steps); i++) dial.mouseScrolled(0, 0, 0, Integer.signum(steps));
+	}
+
+	private static void checkMaterial(Level level, BlockPos pos) {
+		var radio = level.getBlockState(pos);
+		var jukebox = Blocks.JUKEBOX.defaultBlockState();
+		if (!radio.getSounds().equals(jukebox.getSounds()) || radio.instrument() != jukebox.instrument()
+				|| radio.getMapColor(level, pos) != jukebox.getMapColor(level, pos)
+				|| radio.getDestroySpeed(level, pos) != 2 || radio.getBlock().getExplosionResistance() != 6
+				|| !radio.ignitedByLava() || !jukebox.ignitedByLava()) {
+			throw new AssertionError("Radio material differs from jukebox");
+		}
+		if (!radio.is(BlockTags.MINEABLE_WITH_AXE) || !jukebox.is(BlockTags.MINEABLE_WITH_AXE)
+				|| new ItemStack(Items.IRON_AXE).getDestroySpeed(radio) <= ItemStack.EMPTY.getDestroySpeed(radio)) {
+			throw new AssertionError("Expected faster axe mining");
+		}
+		if (!new ItemStack(Items.JUKEBOX).has(DataComponents.COOKING_FUEL)
+				|| new ItemStack(VicoSFM.RADIO).has(DataComponents.COOKING_FUEL)) {
+			throw new AssertionError("Only the jukebox item should be fuel");
+		}
+		var fire = FlammableBlockRegistry.getDefaultInstance();
+		for (var block : List.of(Blocks.JUKEBOX, VicoSFM.RADIO)) {
+			var entry = fire.get(block);
+			if (entry.getIgniteOdds() != 0 || entry.getBurnOdds() != 0) throw new AssertionError("Unexpected fire spread");
+		}
 	}
 
 	private static void reload(TestServerContext server, String stations) {

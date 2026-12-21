@@ -29,6 +29,7 @@ fabricApi {
 
 tasks.named('processGametestResources') {
 	from('docs/brief-02-test-pack') { into 'test-pack' }
+	from('docs/brief-03-test-pack/data') { into 'test-pack/data' }
 }
 
 dependencies {

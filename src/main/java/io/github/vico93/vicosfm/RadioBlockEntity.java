@@ -15,7 +15,7 @@ import java.util.WeakHashMap;
 
 public final class RadioBlockEntity extends BlockEntity {
 	// Tenths of a MHz, including positions between stations.
-	public static final int MIN_FREQUENCY = 880;
+	public static final int MIN_FREQUENCY = 760;
 	public static final int MAX_FREQUENCY = 1080;
 	public static final int RANGE = 64;
 	private int frequency = MIN_FREQUENCY;

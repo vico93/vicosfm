@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "#minecraft:planks",
+    "A": "#minecraft:lightning_rods",
+    "I": "minecraft:iron_ingot",
+    "N": "minecraft:note_block",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "#A#",
+    "INC",
+    "#R#"
+  ],
+  "result": {
+    "id": "vicosfm:radio"
+  }
+}

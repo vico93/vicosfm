@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Vico's FM · Extended band (79.1 MHz)",
+    "min_format": 129,
+    "max_format": 129
+  }
+}
