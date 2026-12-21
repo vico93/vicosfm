@@ -82,3 +82,7 @@ jar {
 		rename { "${it}_$projectName"}
 	}
 }
+// Output jar carries the Minecraft version: vicosfm-<mod>+<minecraft>.jar
+tasks.withType(Jar).configureEach {
+	archiveVersion = "${project.version}+${project.minecraft_version}"
+}
