@@ -13,7 +13,10 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.BlockHitResult;
@@ -42,7 +45,7 @@ public final class RadioGameTest implements FabricClientGameTest {
 			context.waitFor(client -> ClientStations.all().size() == 3 && ClientStations.at(980) != null);
 			BlockPos pos = context.computeOnClient(client -> client.player.blockPosition().east(2));
 			var server = world.getServer();
-			server.runOnServer(s -> s.overworld().setBlockAndUpdate(pos, VicoSFM.RADIO.defaultBlockState()));
+			server.runOnServer(s -> s.overworld().setBlockAndUpdate(pos, VicoSFM.RADIO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.WEST)));
 			context.waitFor(client -> client.level.getBlockEntity(pos) instanceof RadioBlockEntity);
 			context.runOnClient(client -> {
 				checkMaterial(client.level, pos);
@@ -81,7 +84,38 @@ public final class RadioGameTest implements FabricClientGameTest {
 			});
 			context.waitTicks(15);
 			context.takeScreenshot("extended");
+			// README screenshots: powered dial, then the wooden radio with a dancing parrot.
+			context.runOnClient(client -> ((RadioBlockEntity) client.level.getBlockEntity(pos)).tune(791, true));
+			context.waitTicks(80);
+			context.runOnClient(client -> { dial.onClose(); var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.WEST, pos, false); client.level.getBlockState(pos).useWithoutItem(client.level, client.player, hit); });
+			context.waitTicks(15);
+			context.takeScreenshot("readme-dial");
 			context.runOnClient(client -> dial.onClose());
+			server.runOnServer(s -> {
+				var level = s.overworld();
+				for (int dx = -3; dx <= 3; dx++) {
+					for (int dz = -3; dz <= 3; dz++) {
+						level.setBlockAndUpdate(pos.offset(dx, -1, dz), Blocks.OAK_PLANKS.defaultBlockState());
+					}
+				}
+				var parrot = EntityTypes.PARROT.spawn(level, pos.south(), EntitySpawnReason.COMMAND);
+				if (parrot != null) parrot.setNoAi(true);
+			});
+			context.waitTicks(60);
+			context.runOnClient(client -> {
+				client.player.setPos(pos.getX() - 3.2, pos.getY() - 1.0, pos.getZ() + 0.5);
+				client.player.setYRot(-90);
+				client.player.setXRot(18);
+			});
+			context.waitTicks(10);
+			context.takeScreenshot("readme-radio");
+			context.runOnClient(client -> {
+				client.player.setPos(pos.getX() - 2.6, pos.getY() - 1.0, pos.getZ() + 1.6);
+				client.player.setYRot(-115);
+				client.player.setXRot(18);
+			});
+			context.waitTicks(10);
+			context.takeScreenshot("readme-parrot");
 		}
 		context.waitFor(client -> ClientStations.all().isEmpty());
 	}

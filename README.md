@@ -1,5 +1,9 @@
 # Vico's FM
 
+![The FM dial, tuned to 79.1 MHz](docs/screenshots/dial.png)
+
+![The wooden radio block, with a parrot dancing nearby](docs/screenshots/radio.png)
+
 A Fabric radio block for Minecraft 26.4.1. Place a **Radio** from Creative →
 Functional Blocks, right-click it, switch it on and scroll the FM dial. Audio
 plays at the block and uses the Jukebox/Note Blocks volume slider. Close the
@@ -67,4 +71,9 @@ parrot playtest, [Brief 02](docs/brief-02-datapack-decoders-static.md) for
 streaming checks and [the extra pack](docs/brief-02-extra-pack) for Express
 and Arauto FM.
 
-[MIT](LICENSE) · Vinícius "Vico" Pontin
+### License
+[MIT](LICENSE)
+
+----
+
+*Made with virtual 💓 by [Muse.ai](https://ai.meta.com/muse/) and [GPT 6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) 🤖🤖*
