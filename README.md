@@ -67,4 +67,4 @@ parrot playtest, [Brief 02](docs/brief-02-datapack-decoders-static.md) for
 streaming checks and [the extra pack](docs/brief-02-extra-pack) for Express
 and Arauto FM.
 
-[MIT](LICENSE) · Vinícius Pontin
+[MIT](LICENSE) · Vinícius "Vico" Pontin
