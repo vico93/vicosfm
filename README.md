@@ -2,12 +2,15 @@
 
 ![The FM dial, tuned to 79.1 MHz](docs/screenshots/dial.png)
 
+![Vico alongside a Radio block](docs/screenshots/2026-12-23_19.16.44.png)
 ![The wooden radio block, with a parrot dancing nearby](docs/screenshots/radio.png)
 
 A Fabric radio block for Minecraft 26.4.1. Place a **Radio** from Creative →
 Functional Blocks, right-click it, switch it on and scroll the FM dial. Audio
 plays at the block and uses the Jukebox/Note Blocks volume slider. Close the
 dial to keep listening. Turn the radio off to stop music and static.
+
+![The Radio recipe](docs/screenshots/2026-12-23_19.17.11.png)
 
 An axe mines the wooden radio faster than an empty hand. Parrots within
 3.46 blocks of its center dance while you hear a station. Static and muted
